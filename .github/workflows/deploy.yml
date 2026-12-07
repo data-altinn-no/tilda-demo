@@ -7,10 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Default for all jobs. The deploy job adds what it needs to publish.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -19,7 +18,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the Pages site settings
+
     steps:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,7 +53,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: github.ref == 'refs/heads/main'
-    
+    permissions:
+      pages: write
+      id-token: write
+
     steps:
     - name: Deploy to GitHub Pages
       id: deployment
