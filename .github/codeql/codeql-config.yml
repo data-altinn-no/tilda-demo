@@ -1,14 +1,19 @@
 name: "CodeQL Config"
 
+# Read by .github/workflows/codeql.yml (advanced setup). CodeQL default setup
+# ignores this file.
+
 # Suppress insecure randomness warnings for demo data generation files
 # These files only generate mock/demo data and do not handle security-sensitive operations
 paths-ignore:
   - src/utils/randomHelpers.ts
   - src/data/generators.ts
 
-queries:
-  - uses: security-and-quality
-  
+# The default query suite runs when no queries are listed, the same suite that
+# default setup used. To add the maintainability queries as well:
+# queries:
+#   - uses: security-and-quality
+
 # Alternative: Use query filters to exclude specific alerts
 # query-filters:
 #   - exclude:
